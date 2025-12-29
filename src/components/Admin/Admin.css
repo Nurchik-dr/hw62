@@ -45,3 +45,37 @@
   font-weight: 600;
   cursor: pointer;
 }
+@media (max-width: 700px) {
+  .admin-container {
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .admin-container h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  .admin-form label {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .admin-select,
+  .admin-input {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  .admin-editor {
+    margin-top: 8px;
+  }
+
+  .admin-btn {
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+}
