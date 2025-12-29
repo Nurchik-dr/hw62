@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { db } from "../../Firebase/firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import "./Admin.css";
@@ -18,6 +18,11 @@ const Admin = () => {
     load();
   }, [page]);
 
+  async function handleSave() {
+    if (!form.title || !form.contend) return alert("Заполните все поля!");
+    await setDoc(doc(db, "pages", page), form, { merge: true });
+    alert("Сохранено!");
+  }
 
   return (
     <div className="admin-container">
@@ -55,7 +60,7 @@ const Admin = () => {
           className="admin-editor"
         />
 
-        <button  className="admin-btn">Сохранить</button>
+        <button onClick={handleSave} className="admin-btn">Сохранить</button>
       </div>
     </div>
   );
