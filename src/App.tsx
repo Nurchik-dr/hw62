@@ -9,7 +9,7 @@ export default function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Page />} />
         <Route path="admin" element={<Admin />} />
-        <Route path="page" element={<Page />} />
+        <Route path=":pageName" element={<Page />} />
       </Route>
     </Routes>
   );
